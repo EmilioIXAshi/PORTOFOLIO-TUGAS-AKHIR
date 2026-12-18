@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> Portofolio Trian Emilio Izani</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Josefin+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    @font-face {
+      font-family: 'Safira March';
+      src: local('Safira March'),
+           local('SafiraMarch'),
+           url('fonts/SafiraMarch.woff2') format('woff2'),
+           url('fonts/SafiraMarch.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --bg-cocoa: #4A3326;        
+      --bg-cocoa-dark: #3B281E;
+      --bg-pine: #1E3528;
+      --bg-pine-deep: #17291F;
+
+      --accent-sage: #8FB094;
+      --accent-sand: #C8A992;
+      --text-cream: #F3EFE6;
+      --text-muted: #CFC8BC;
+      --border-line: #49594D;
+
+      --font-header: 'Safira March', 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Josefin Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background-color: var(--bg-pine);
+      color: var(--text-cream);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-pine);
+      overflow-x: hidden;
+    }
+
+    .app-wrapper {
+      display: flex;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    .nav-radio {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+      width: 0;
+      height: 0;
+    }
+
+    .sidebar {
+      width: 240px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      background-color: var(--bg-cocoa);
+      border-right: 1px solid var(--bg-cocoa-dark);
+      padding: 4rem 2.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.65rem;
+      width: 100%;
+    }
+
+    .nav-list label {
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 4px 0 4px 14px;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-sand);
+      cursor: pointer;
+      user-select: none;
+      transition: color 0.25s ease, transform 0.25s ease;
+    }
+
+    .nav-list label::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 2px;
+      height: 0;
+      background-color: var(--accent-sage);
+      transition: height 0.25s ease;
+    }
+
+    .nav-list label:hover {
+      color: var(--text-cream);
+      transform: translateX(3px);
+    }
+
+    #p-beranda:checked ~ .sidebar label[for="p-beranda"],
+    #p-proyek:checked ~ .sidebar label[for="p-proyek"],
+    #p-sertifikat:checked ~ .sidebar label[for="p-sertifikat"],
+    #p-kontak:checked ~ .sidebar label[for="p-kontak"] {
+      color: var(--text-cream);
+      font-weight: 600;
+    }
+
+    #p-beranda:checked ~ .sidebar label[for="p-beranda"]::before,
+    #p-proyek:checked ~ .sidebar label[for="p-proyek"]::before,
+    #p-sertifikat:checked ~ .sidebar label[for="p-sertifikat"]::before,
+    #p-kontak:checked ~ .sidebar label[for="p-kontak"]::before {
+      height: 100%;
+    }
+
+    .main-content {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-pine);
+    }
+
+    .content-inner {
+      flex: 1;
+      width: 100%;
+      max-width: 1200px;
+      padding: 4.5rem 6vw 5rem 6vw;
+      text-align: left;
+    }
+
+    @media (min-width: 1200px) {
+      .content-inner {
+        padding: 5rem 72px 5rem 72px;
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .page {
+      display: none;
+    }
+
+    #p-beranda:checked ~ .main-content #view-beranda,
+    #p-proyek:checked ~ .main-content #view-proyek,
+    #p-sertifikat:checked ~ .main-content #view-sertifikat,
+    #p-kontak:checked ~ .main-content #view-kontak {
+      display: block;
+      animation: fadeIn 0.3s ease forwards;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-header);
+      font-weight: 500;
+      color: var(--text-cream);
+      letter-spacing: 0.01em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.25s ease, transform 0.25s ease;
+    }
+
+    .page-eyebrow {
+      font-size: 0.84rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-sand);
+      margin-bottom: 1.25rem;
+      font-weight: 500;
+    }
+
+    .hero-title {
+      font-size: clamp(2.8rem, 6vw, 4.8rem);
+      line-height: 1.06;
+      margin-bottom: 1.75rem;
+      color: var(--text-cream);
+    }
+
+    .hero-bio {
+      font-size: 1.15rem;
+      font-weight: 300;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin-bottom: 3rem;
+      line-height: 1.75;
+    }
+
+    .hero-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: clamp(2rem, 4vw, 3.5rem);
+      align-items: start;
+    }
+
+    .hero-copy {
+      min-width: 0;
+    }
+
+    .hero-portrait {
+      position: relative;
+      margin: 0;
+      width: 100%;
+      max-width: 560px;
+      justify-self: end;
+      align-self: start;
+    }
+
+    .hero-photo {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      filter:
+        drop-shadow(0 0 2px var(--accent-sand))
+        drop-shadow(0 0 2px var(--accent-sand));
+    }
+
+    .skills-block {
+      border-top: 1px solid var(--border-line);
+      border-bottom: 1px solid var(--border-line);
+      padding: 1.75rem 0;
+    }
+
+    .skills-label {
+      display: block;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-sage);
+      margin-bottom: 0.65rem;
+    }
+
+    .skills-line {
+      font-family: var(--font-header);
+      font-size: clamp(1.35rem, 2.6vw, 1.9rem);
+      line-height: 1.45;
+      color: var(--text-cream);
+    }
+
+    .skills-sep {
+      color: var(--accent-sand);
+      margin: 0 0.55rem;
+    }
+
+    .page-title {
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      line-height: 1.1;
+      margin-bottom: 1.15rem;
+    }
+
+    .page-lead {
+      font-size: 1.05rem;
+      font-weight: 300;
+      color: var(--text-muted);
+      max-width: 580px;
+      margin-bottom: 3rem;
+    }
+
+    .editorial-list {
+      list-style: none;
+    }
+
+    .editorial-row {
+      border-bottom: 1px solid var(--border-line);
+      padding: 1.85rem 0;
+      display: grid;
+      grid-template-columns: 72px 1fr;
+      gap: 0.5rem 2rem;
+      align-items: baseline;
+      transition: border-color 0.25s ease;
+    }
+
+    .editorial-row:first-child {
+      border-top: 1px solid var(--border-line);
+    }
+
+    .editorial-row:hover {
+      border-bottom-color: var(--accent-sage);
+    }
+
+    .row-meta {
+      font-size: 0.88rem;
+      letter-spacing: 0.08em;
+      color: var(--accent-sand);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .row-main {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      transition: transform 0.25s ease;
+    }
+
+    .project-link {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .editorial-row:hover .row-main {
+      transform: translateX(4px);
+    }
+
+    .row-title {
+      font-family: var(--font-header);
+      font-size: 1.65rem;
+      line-height: 1.25;
+      color: var(--text-cream);
+      transition: color 0.25s ease;
+    }
+
+    .editorial-row:hover .row-title {
+      color: var(--accent-sage);
+    }
+
+    .row-desc {
+      font-size: 0.96rem;
+      font-weight: 300;
+      color: var(--text-muted);
+      max-width: 600px;
+    }
+
+    .cert-row {
+      grid-template-columns: 1fr;
+      gap: 0.35rem;
+    }
+
+    .cert-meta {
+      font-size: 0.88rem;
+      color: var(--accent-sage);
+      letter-spacing: 0.03em;
+    }
+
+    .cert-number {
+      font-size: 0.82rem;
+      color: var(--accent-sand);
+      letter-spacing: 0.04em;
+      word-break: break-word;
+    }
+
+    .cert-photo {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin-top: 1.15rem;
+      border: 1px solid var(--border-line);
+      border-radius: 4px;
+      background-color: #fff;
+    }
+
+    .contact-list {
+      list-style: none;
+      max-width: 680px;
+    }
+
+    .contact-row {
+      border-bottom: 1px solid var(--border-line);
+      padding: 1.65rem 0;
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 0.4rem 1.5rem;
+      align-items: baseline;
+    }
+
+    .contact-row:first-child {
+      border-top: 1px solid var(--border-line);
+    }
+
+    .contact-label {
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-sand);
+    }
+
+    .contact-value {
+      font-family: var(--font-header);
+      font-size: clamp(1.35rem, 2.6vw, 1.85rem);
+      color: var(--text-cream);
+      display: inline-block;
+    }
+
+    .contact-value:hover {
+      color: var(--accent-sage);
+      transform: translateX(4px);
+    }
+
+    .site-footer {
+      background-color: var(--bg-pine-deep);
+      border-top: 1px solid var(--border-line);
+      padding: 1.5rem 6vw;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+
+    @media (min-width: 1200px) {
+      .site-footer {
+        padding: 1.5rem 72px;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .app-wrapper {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        height: auto;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        padding: 1.15rem 6vw;
+        border-right: none;
+        border-bottom: 1px solid var(--bg-cocoa-dark);
+      }
+
+      .nav-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 1rem 1.5rem;
+      }
+
+      .nav-list label {
+        width: auto;
+        padding: 0 0 4px 0;
+        font-size: 0.82rem;
+      }
+
+      .nav-list label::before {
+        top: auto;
+        bottom: 0;
+        left: 0;
+        transform: none;
+        width: 0;
+        height: 2px;
+        transition: width 0.25s ease;
+      }
+
+      .nav-list label:hover {
+        transform: none;
+      }
+
+      #p-beranda:checked ~ .sidebar label[for="p-beranda"]::before,
+      #p-proyek:checked ~ .sidebar label[for="p-proyek"]::before,
+      #p-sertifikat:checked ~ .sidebar label[for="p-sertifikat"]::before,
+      #p-kontak:checked ~ .sidebar label[for="p-kontak"]::before {
+        width: 100%;
+        height: 2px;
+      }
+
+      .content-inner {
+        padding: 3rem 6vw 3.5rem 6vw;
+      }
+
+      .hero-layout {
+        grid-template-columns: 1fr;
+        gap: 2.25rem;
+      }
+
+      .hero-portrait {
+        width: 100%;
+        max-width: 500px;
+        justify-self: end;
+      }
+
+      .editorial-row {
+        grid-template-columns: 1fr;
+        gap: 0.4rem;
+      }
+
+      .contact-row {
+        grid-template-columns: 1fr;
+        gap: 0.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-wrapper">
+    <input type="radio" name="page" id="p-beranda" class="nav-radio" checked>
+    <input type="radio" name="page" id="p-proyek" class="nav-radio">
+    <input type="radio" name="page" id="p-sertifikat" class="nav-radio">
+    <input type="radio" name="page" id="p-kontak" class="nav-radio">
+
+    <aside class="sidebar" aria-label="Navigasi utama">
+      <nav class="nav-list">
+        <label for="p-beranda">Beranda</label>
+        <label for="p-proyek">Proyek</label>
+        <label for="p-sertifikat">Sertifikat</label>
+        <label for="p-kontak">Kontak</label>
+      </nav>
+    </aside>
+
+    <div class="main-content">
+      <main class="content-inner">
+
+        <section id="view-beranda" class="page">
+          <div class="hero-layout">
+            <div class="hero-copy">
+              <p class="page-eyebrow">PPLG X-3</p>
+              <h1 class="hero-title">Trian Emilio Izani</h1>
+              <p class="hero-bio">
+                Siswa kelas 10 jurusan Pengembangan Perangkat Lunak dan Gim (PPLG) yang fokus pada pembuatan web, antarmuka pengguna (UI/UX), dan eksplorasi teknologi modern.
+              </p>
+
+              <div class="skills-block">
+                <span class="skills-label">Keahlian</span>
+                <p class="skills-line">
+                  JavaScript (JS)<span class="skills-sep">&middot;</span>HTML<span class="skills-sep">&middot;</span>CSS<span class="skills-sep">&middot;</span>UI/UX<span class="skills-sep">&middot;</span>Git<span class="skills-sep">&middot;</span>Supabase
+                </p>
+              </div>
+            </div>
+
+            <figure class="hero-portrait">
+              <img class="hero-photo" src="assets/emil.png" alt="Foto Trian Emilio Izani dengan gaya potongan" loading="eager">
+            </figure>
+          </div>
+        </section>
+
+        <section id="view-proyek" class="page">
+          <p class="page-eyebrow">Karya &amp; Eksplorasi</p>
+          <h1 class="page-title">Proyek PPLG</h1>
+          <p class="page-lead">Kumpulan proyek dan rancangan yang dikerjakan selama pembelajaran kelas 10 PPLG.</p>
+
+          <ul class="editorial-list">
+            <li class="editorial-row">
+              <span class="row-meta">01</span>
+              <div class="row-main">
+                <a href="https://github.com/EmilioIXAshi/Hand-Track-2" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="Buka Hand Track Portal">
+                  <h2 class="row-title">Hand Track Portal</h2>
+                  <p class="row-desc">Aplikasi/eksperimen pelacakan gestur tangan interaktif.</p>
+                </a>
+              </div>
+            </li>
+
+            <li class="editorial-row">
+              <span class="row-meta">02</span>
+              <div class="row-main">
+                <a href="https://www.canva.com/design/DAHSKMsQkwg/8aMCeBs9E1nDWS8-EQiyLQ/edit" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="Buka proyek digitalisasi kantin sekolah">
+                  <h2 class="row-title">Digitalisasi Kantin Sekolah</h2>
+                  <p class="row-desc">Konsep sistem pemesanan dan pencatatan kantin sekolah berbasis digital.</p>
+                </a>
+              </div>
+            </li>
+
+            <li class="editorial-row">
+              <span class="row-meta">03</span>
+              <div class="row-main">
+                <a href="https://emilioixashi.github.io/CodingCamp-16November26-TrianEmilioIzani/" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="Buka live demo Web To-Do List">
+                  <h2 class="row-title">Web To-Do List</h2>
+                  <p class="row-desc">Aplikasi web manajemen tugas harian untuk melatih logika JavaScript dan pengelolaan state.</p>
+                </a>
+              </div>
+            </li>
+
+            <li class="editorial-row">
+              <span class="row-meta">04</span>
+              <div class="row-main">
+                <a href="https://www.figma.com/design/2fjIuae1R0HSNbvRDc0rCQ/Untitled?node-id=0-1&t=BEpm93oefAM9BrUd-0" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="Buka desain UI/UX Figma">
+                  <h2 class="row-title">UI/UX Figma</h2>
+                  <p class="row-desc">Perancangan antarmuka dan alur pengalaman pengguna untuk aplikasi web dan mobile menggunakan Figma.</p>
+                </a>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <section id="view-sertifikat" class="page">
+          <p class="page-eyebrow">Pelatihan &amp; Kursus</p>
+          <h1 class="page-title">Sertifikat</h1>
+          <p class="page-lead">Daftar sertifikat kompetensi, pelatihan singkat, dan kelas pengenalan pemrograman yang telah diselesaikan.</p>
+
+          <ul class="editorial-list">
+            <li class="editorial-row cert-row">
+              <h2 class="row-title">Coding Camp: Intro to Software Engineering</h2>
+              <p class="cert-meta">RevoU &middot; 20 November 2026</p>
+              <p class="cert-number">No: CCSE-161126-01-1-00079</p>
+              <img class="cert-photo" src="assets/Revou.png" alt="Sertifikat Coding Camp: Intro to Software Engineering dari RevoU">
+            </li>
+
+            <li class="editorial-row cert-row">
+              <h2 class="row-title">Introduction To Cloud Computing (Micro Skill)</h2>
+              <p class="cert-meta">KOMDIGI &middot; Digital Talent Scholarship 2026 &middot; 13 Oktober 2026</p>
+              <p class="cert-number">No: 2299864850-20600/MS/BLSDM.Komdigi/2026</p>
+              <img class="cert-photo" src="assets/KomdigiCloud.png" alt="Sertifikat Introduction To Cloud Computing dari KOMDIGI">
+            </li>
+
+            <li class="editorial-row cert-row">
+              <h2 class="row-title">Pengenalan Hak Atas Kekayaan Intelektual (HAKI) Dalam Perlindungan Karya dan Inovasi Digital (Micro Skill)</h2>
+              <p class="cert-meta">KOMDIGI &middot; Digital Talent Scholarship 2026 &middot; 13 Oktober 2026</p>
+              <p class="cert-number">No: 2299826850-5631/MS/BLSDM.Komdigi/2026</p>
+              <img class="cert-photo" src="assets/KomdigiHaki.png" alt="Sertifikat Pengenalan Hak Atas Kekayaan Intelektual dari KOMDIGI">
+            </li>
+
+            <li class="editorial-row cert-row">
+              <h2 class="row-title">Hour of Code — Music Lab: Jam Session</h2>
+              <p class="cert-meta">Code.org &middot; 2026</p>
+              <img class="cert-photo" src="assets/Musiclab.png" alt="Sertifikat Hour of Code Music Lab: Jam Session">
+            </li>
+
+            <li class="editorial-row cert-row">
+              <h2 class="row-title">Hour of Code — Minecraft (Basic Concepts of Computer Science, Blue Edition)</h2>
+              <p class="cert-meta">Code.org &amp; Microsoft &middot; 2026</p>
+              <img class="cert-photo" src="assets/Minecraftblue.png" alt="Sertifikat Hour of Code Minecraft Blue Edition">
+            </li>
+
+            <li class="editorial-row cert-row">
+              <h2 class="row-title">Hour of Code — Minecraft (Basic Concepts of Computer Science, Red Edition)</h2>
+              <p class="cert-meta">Code.org &amp; Mojang &middot; 2026</p>
+              <img class="cert-photo" src="assets/Minecraftred.png" alt="Sertifikat Hour of Code Minecraft Red Edition">
+            </li>
+          </ul>
+        </section>
+
+        <section id="view-kontak" class="page">
+          <p class="page-eyebrow">Hubungi Saya</p>
+          <h1 class="page-title">Kontak</h1>
+          <p class="page-lead">Terbuka untuk berdiskusi mengenai proyek web, desain UI/UX, atau kolaborasi tugas seputar PPLG.</p>
+
+          <ul class="contact-list">
+            <li class="contact-row">
+              <span class="contact-label">Email</span>
+              <a href="mailto:emilkocak52@gmail.com" class="contact-value">emilkocak52@gmail.com</a>
+            </li>
+            <li class="contact-row">
+              <span class="contact-label">GitHub</span>
+              <a href="https://github.com/EmilioIXAshi" target="_blank" rel="noopener noreferrer" class="contact-value">github.com/EmilioIXAshi</a>
+            </li>
+            <li class="contact-row">
+              <span class="contact-label">Instagram</span>
+              <a href="https://instagram.com/emilioixa" target="_blank" rel="noopener noreferrer" class="contact-value">instagram.com/emilioixa</a>
+            </li>
+          </ul>
+        </section>
+
+      </main>
+
+      <footer class="site-footer">
+        <p>&copy; 2026 Trian Emilio Izani</p>
+      </footer>
+    </div>
+  </div>
+
+</body>
+</html>
