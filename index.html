@@ -57,13 +57,13 @@
       overflow-x: hidden;
     }
 
-    .app-wrapper {
+    .app {
       display: flex;
       min-height: 100vh;
       width: 100%;
     }
 
-    .nav-radio {
+    .radio {
       position: absolute;
       opacity: 0;
       pointer-events: none;
@@ -71,7 +71,7 @@
       height: 0;
     }
 
-    .sidebar {
+    .side {
       width: 240px;
       flex-shrink: 0;
       position: sticky;
@@ -86,14 +86,14 @@
       align-items: flex-start;
     }
 
-    .nav-list {
+    .nav {
       display: flex;
       flex-direction: column;
       gap: 1.65rem;
       width: 100%;
     }
 
-    .nav-list label {
+    .nav label {
       position: relative;
       display: block;
       width: 100%;
@@ -109,7 +109,7 @@
       transition: color 0.25s ease, transform 0.25s ease;
     }
 
-    .nav-list label::before {
+    .nav label::before {
       content: '';
       position: absolute;
       left: 0;
@@ -121,27 +121,27 @@
       transition: height 0.25s ease;
     }
 
-    .nav-list label:hover {
+    .nav label:hover {
       color: var(--text-cream);
       transform: translateX(3px);
     }
 
-    #p-beranda:checked ~ .sidebar label[for="p-beranda"],
-    #p-proyek:checked ~ .sidebar label[for="p-proyek"],
-    #p-sertifikat:checked ~ .sidebar label[for="p-sertifikat"],
-    #p-kontak:checked ~ .sidebar label[for="p-kontak"] {
+    #p-rumah:checked ~ .side label[for="p-rumah"],
+    #p-proj:checked ~ .side label[for="p-proj"],
+    #p-sertif:checked ~ .side label[for="p-sertif"],
+    #p-kon:checked ~ .side label[for="p-kon"] {
       color: var(--text-cream);
       font-weight: 600;
     }
 
-    #p-beranda:checked ~ .sidebar label[for="p-beranda"]::before,
-    #p-proyek:checked ~ .sidebar label[for="p-proyek"]::before,
-    #p-sertifikat:checked ~ .sidebar label[for="p-sertifikat"]::before,
-    #p-kontak:checked ~ .sidebar label[for="p-kontak"]::before {
+    #p-rumah:checked ~ .side label[for="p-rumah"]::before,
+    #p-proj:checked ~ .side label[for="p-proj"]::before,
+    #p-sertif:checked ~ .side label[for="p-sertif"]::before,
+    #p-kon:checked ~ .side label[for="p-kon"]::before {
       height: 100%;
     }
 
-    .main-content {
+    .main {
       flex: 1;
       min-width: 0;
       display: flex;
@@ -149,7 +149,7 @@
       background-color: var(--bg-pine);
     }
 
-    .content-inner {
+    .inner {
       flex: 1;
       width: 100%;
       max-width: 1200px;
@@ -158,7 +158,7 @@
     }
 
     @media (min-width: 1200px) {
-      .content-inner {
+      .inner {
         padding: 5rem 72px 5rem 72px;
       }
     }
@@ -174,14 +174,14 @@
       }
     }
 
-    .page {
+    .pg {
       display: none;
     }
 
-    #p-beranda:checked ~ .main-content #view-beranda,
-    #p-proyek:checked ~ .main-content #view-proyek,
-    #p-sertifikat:checked ~ .main-content #view-sertifikat,
-    #p-kontak:checked ~ .main-content #view-kontak {
+    #p-rumah:checked ~ .main #v-rumah,
+    #p-proj:checked ~ .main #v-proj,
+    #p-sertif:checked ~ .main #v-sertif,
+    #p-kon:checked ~ .main #v-kon {
       display: block;
       animation: fadeIn 0.3s ease forwards;
     }
@@ -199,7 +199,7 @@
       transition: color 0.25s ease, transform 0.25s ease;
     }
 
-    .page-eyebrow {
+    .eye {
       font-size: 0.84rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -208,14 +208,14 @@
       font-weight: 500;
     }
 
-    .hero-title {
+    .h-judul {
       font-size: clamp(2.8rem, 6vw, 4.8rem);
       line-height: 1.06;
       margin-bottom: 1.75rem;
       color: var(--text-cream);
     }
 
-    .hero-bio {
+    .h-bio {
       font-size: 1.15rem;
       font-weight: 300;
       color: var(--text-muted);
@@ -224,18 +224,18 @@
       line-height: 1.75;
     }
 
-    .hero-layout {
+    .h-lay {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
       gap: clamp(2rem, 4vw, 3.5rem);
       align-items: start;
     }
 
-    .hero-copy {
+    .h-copy {
       min-width: 0;
     }
 
-    .hero-portrait {
+    .h-pic {
       position: relative;
       margin: 0;
       width: 100%;
@@ -244,7 +244,7 @@
       align-self: start;
     }
 
-    .hero-photo {
+    .h-foto {
       display: block;
       width: 100%;
       height: auto;
@@ -254,13 +254,13 @@
         drop-shadow(0 0 2px var(--accent-sand));
     }
 
-    .skills-block {
+    .sk-box {
       border-top: 1px solid var(--border-line);
       border-bottom: 1px solid var(--border-line);
       padding: 1.75rem 0;
     }
 
-    .skills-label {
+    .sk-lbl {
       display: block;
       font-size: 0.78rem;
       letter-spacing: 0.14em;
@@ -269,25 +269,25 @@
       margin-bottom: 0.65rem;
     }
 
-    .skills-line {
+    .sk-line {
       font-family: var(--font-header);
       font-size: clamp(1.35rem, 2.6vw, 1.9rem);
       line-height: 1.45;
       color: var(--text-cream);
     }
 
-    .skills-sep {
+    .sep {
       color: var(--accent-sand);
       margin: 0 0.55rem;
     }
 
-    .page-title {
+    .pg-judul {
       font-size: clamp(2.4rem, 5vw, 3.6rem);
       line-height: 1.1;
       margin-bottom: 1.15rem;
     }
 
-    .page-lead {
+    .pg-lead {
       font-size: 1.05rem;
       font-weight: 300;
       color: var(--text-muted);
@@ -295,11 +295,11 @@
       margin-bottom: 3rem;
     }
 
-    .editorial-list {
+    .ed-list {
       list-style: none;
     }
 
-    .editorial-row {
+    .ed-row {
       border-bottom: 1px solid var(--border-line);
       padding: 1.85rem 0;
       display: grid;
@@ -309,15 +309,15 @@
       transition: border-color 0.25s ease;
     }
 
-    .editorial-row:first-child {
+    .ed-row:first-child {
       border-top: 1px solid var(--border-line);
     }
 
-    .editorial-row:hover {
+    .ed-row:hover {
       border-bottom-color: var(--accent-sage);
     }
 
-    .row-meta {
+    .meta {
       font-size: 0.88rem;
       letter-spacing: 0.08em;
       color: var(--accent-sand);
@@ -325,14 +325,14 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .row-main {
+    .r-main {
       display: flex;
       flex-direction: column;
       gap: 0.4rem;
       transition: transform 0.25s ease;
     }
 
-    .project-link {
+    .proj {
       display: flex;
       flex-direction: column;
       gap: 0.4rem;
@@ -340,11 +340,11 @@
       text-decoration: none;
     }
 
-    .editorial-row:hover .row-main {
+    .ed-row:hover .r-main {
       transform: translateX(4px);
     }
 
-    .row-title {
+    .r-judul {
       font-family: var(--font-header);
       font-size: 1.65rem;
       line-height: 1.25;
@@ -352,36 +352,36 @@
       transition: color 0.25s ease;
     }
 
-    .editorial-row:hover .row-title {
+    .ed-row:hover .r-judul {
       color: var(--accent-sage);
     }
 
-    .row-desc {
+    .r-desc {
       font-size: 0.96rem;
       font-weight: 300;
       color: var(--text-muted);
       max-width: 600px;
     }
 
-    .cert-row {
+    .sert-row {
       grid-template-columns: 1fr;
       gap: 0.35rem;
     }
 
-    .cert-meta {
+    .sert-meta {
       font-size: 0.88rem;
       color: var(--accent-sage);
       letter-spacing: 0.03em;
     }
 
-    .cert-number {
+    .sert-no {
       font-size: 0.82rem;
       color: var(--accent-sand);
       letter-spacing: 0.04em;
       word-break: break-word;
     }
 
-    .cert-photo {
+    .sert-foto {
       display: block;
       width: 100%;
       height: auto;
@@ -391,12 +391,12 @@
       background-color: #fff;
     }
 
-    .contact-list {
+    .kont-list {
       list-style: none;
       max-width: 680px;
     }
 
-    .contact-row {
+    .kont-row {
       border-bottom: 1px solid var(--border-line);
       padding: 1.65rem 0;
       display: grid;
@@ -405,30 +405,30 @@
       align-items: baseline;
     }
 
-    .contact-row:first-child {
+    .kont-row:first-child {
       border-top: 1px solid var(--border-line);
     }
 
-    .contact-label {
+    .kont-lbl {
       font-size: 0.8rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--accent-sand);
     }
 
-    .contact-value {
+    .kont-val {
       font-family: var(--font-header);
       font-size: clamp(1.35rem, 2.6vw, 1.85rem);
       color: var(--text-cream);
       display: inline-block;
     }
 
-    .contact-value:hover {
+    .kont-val:hover {
       color: var(--accent-sage);
       transform: translateX(4px);
     }
 
-    .site-footer {
+    .footer {
       background-color: var(--bg-pine-deep);
       border-top: 1px solid var(--border-line);
       padding: 1.5rem 6vw;
@@ -438,17 +438,17 @@
     }
 
     @media (min-width: 1200px) {
-      .site-footer {
+      .footer {
         padding: 1.5rem 72px;
       }
     }
 
     @media (max-width: 900px) {
-      .app-wrapper {
+      .app {
         flex-direction: column;
       }
 
-      .sidebar {
+      .side {
         width: 100%;
         height: auto;
         position: sticky;
@@ -459,19 +459,19 @@
         border-bottom: 1px solid var(--bg-cocoa-dark);
       }
 
-      .nav-list {
+      .nav {
         flex-direction: row;
         flex-wrap: wrap;
         gap: 1rem 1.5rem;
       }
 
-      .nav-list label {
+      .nav label {
         width: auto;
         padding: 0 0 4px 0;
         font-size: 0.82rem;
       }
 
-      .nav-list label::before {
+      .nav label::before {
         top: auto;
         bottom: 0;
         left: 0;
@@ -481,39 +481,39 @@
         transition: width 0.25s ease;
       }
 
-      .nav-list label:hover {
+      .nav label:hover {
         transform: none;
       }
 
-      #p-beranda:checked ~ .sidebar label[for="p-beranda"]::before,
-      #p-proyek:checked ~ .sidebar label[for="p-proyek"]::before,
-      #p-sertifikat:checked ~ .sidebar label[for="p-sertifikat"]::before,
-      #p-kontak:checked ~ .sidebar label[for="p-kontak"]::before {
+      #p-rumah:checked ~ .side label[for="p-rumah"]::before,
+      #p-proj:checked ~ .side label[for="p-proj"]::before,
+      #p-sertif:checked ~ .side label[for="p-sertif"]::before,
+      #p-kon:checked ~ .side label[for="p-kon"]::before {
         width: 100%;
         height: 2px;
       }
 
-      .content-inner {
+      .inner {
         padding: 3rem 6vw 3.5rem 6vw;
       }
 
-      .hero-layout {
+      .h-lay {
         grid-template-columns: 1fr;
         gap: 2.25rem;
       }
 
-      .hero-portrait {
+      .h-pic {
         width: 100%;
         max-width: 500px;
         justify-self: end;
       }
 
-      .editorial-row {
+      .ed-row {
         grid-template-columns: 1fr;
         gap: 0.4rem;
       }
 
-      .contact-row {
+      .kont-row {
         grid-template-columns: 1fr;
         gap: 0.3rem;
       }
@@ -522,166 +522,166 @@
 </head>
 <body>
 
-  <div class="app-wrapper">
-    <input type="radio" name="page" id="p-beranda" class="nav-radio" checked>
-    <input type="radio" name="page" id="p-proyek" class="nav-radio">
-    <input type="radio" name="page" id="p-sertifikat" class="nav-radio">
-    <input type="radio" name="page" id="p-kontak" class="nav-radio">
+  <div class="app">
+    <input type="radio" name="page" id="p-rumah" class="radio" checked>
+    <input type="radio" name="page" id="p-proj" class="radio">
+    <input type="radio" name="page" id="p-sertif" class="radio">
+    <input type="radio" name="page" id="p-kon" class="radio">
 
-    <aside class="sidebar" aria-label="Navigasi utama">
-      <nav class="nav-list">
-        <label for="p-beranda">Beranda</label>
-        <label for="p-proyek">Proyek</label>
-        <label for="p-sertifikat">Sertifikat</label>
-        <label for="p-kontak">Kontak</label>
+    <aside class="side" aria-label="Navigasi utama">
+      <nav class="nav">
+        <label for="p-rumah">Beranda</label>
+        <label for="p-proj">Proyek</label>
+        <label for="p-sertif">Sertifikat</label>
+        <label for="p-kon">Kontak</label>
       </nav>
     </aside>
 
-    <div class="main-content">
-      <main class="content-inner">
+    <div class="main">
+      <main class="inner">
 
-        <section id="view-beranda" class="page">
-          <div class="hero-layout">
-            <div class="hero-copy">
-              <p class="page-eyebrow">PPLG X-3</p>
-              <h1 class="hero-title">Trian Emilio Izani</h1>
-              <p class="hero-bio">
+        <section id="v-rumah" class="pg">
+          <div class="h-lay">
+            <div class="h-copy">
+              <p class="eye">PPLG X-3</p>
+              <h1 class="h-judul">Trian Emilio Izani</h1>
+              <p class="h-bio">
                 Siswa kelas 10 jurusan Pengembangan Perangkat Lunak dan Gim (PPLG) yang fokus pada pembuatan web, antarmuka pengguna (UI/UX), dan eksplorasi teknologi modern.
               </p>
 
-              <div class="skills-block">
-                <span class="skills-label">Keahlian</span>
-                <p class="skills-line">
-                  JavaScript (JS)<span class="skills-sep">&middot;</span>HTML<span class="skills-sep">&middot;</span>CSS<span class="skills-sep">&middot;</span>UI/UX<span class="skills-sep">&middot;</span>Git<span class="skills-sep">&middot;</span>Supabase
+              <div class="sk-box">
+                <span class="sk-lbl">Keahlian</span>
+                <p class="sk-line">
+                  JavaScript (JS)<span class="sep">&middot;</span>HTML<span class="sep">&middot;</span>CSS<span class="sep">&middot;</span>UI/UX<span class="sep">&middot;</span>Git<span class="sep">&middot;</span>Supabase
                 </p>
               </div>
             </div>
 
-            <figure class="hero-portrait">
-              <img class="hero-photo" src="assets/emil.png" alt="Foto Trian Emilio Izani dengan gaya potongan" loading="eager">
+            <figure class="h-pic">
+              <img class="h-foto" src="assets/emil.png" alt="Foto Trian Emilio Izani dengan gaya potongan" loading="eager">
             </figure>
           </div>
         </section>
 
-        <section id="view-proyek" class="page">
-          <p class="page-eyebrow">Karya &amp; Eksplorasi</p>
-          <h1 class="page-title">Proyek PPLG</h1>
-          <p class="page-lead">Kumpulan proyek dan rancangan yang dikerjakan selama pembelajaran kelas 10 PPLG.</p>
+        <section id="v-proj" class="pg">
+          <p class="eye">Karya &amp; Eksplorasi</p>
+          <h1 class="pg-judul">Proyek PPLG</h1>
+          <p class="pg-lead">Kumpulan proyek dan rancangan yang dikerjakan selama pembelajaran kelas 10 PPLG.</p>
 
-          <ul class="editorial-list">
-            <li class="editorial-row">
-              <span class="row-meta">01</span>
-              <div class="row-main">
-                <a href="https://github.com/EmilioIXAshi/Hand-Track-2" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="Buka Hand Track Portal">
-                  <h2 class="row-title">Hand Track Portal</h2>
-                  <p class="row-desc">Aplikasi/eksperimen pelacakan gestur tangan interaktif.</p>
+          <ul class="ed-list">
+            <li class="ed-row">
+              <span class="meta">01</span>
+              <div class="r-main">
+                <a href="https://github.com/EmilioIXAshi/Hand-Track-2" target="_blank" rel="noopener noreferrer" class="proj" aria-label="Buka Hand Track Portal">
+                  <h2 class="r-judul">Hand Track Portal</h2>
+                  <p class="r-desc">Aplikasi/eksperimen pelacakan gestur tangan interaktif.</p>
                 </a>
               </div>
             </li>
 
-            <li class="editorial-row">
-              <span class="row-meta">02</span>
-              <div class="row-main">
-                <a href="https://www.canva.com/design/DAHSKMsQkwg/8aMCeBs9E1nDWS8-EQiyLQ/edit" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="Buka proyek digitalisasi kantin sekolah">
-                  <h2 class="row-title">Digitalisasi Kantin Sekolah</h2>
-                  <p class="row-desc">Konsep sistem pemesanan dan pencatatan kantin sekolah berbasis digital.</p>
+            <li class="ed-row">
+              <span class="meta">02</span>
+              <div class="r-main">
+                <a href="https://www.canva.com/design/DAHSKMsQkwg/8aMCeBs9E1nDWS8-EQiyLQ/edit" target="_blank" rel="noopener noreferrer" class="proj" aria-label="Buka proyek digitalisasi kantin sekolah">
+                  <h2 class="r-judul">Digitalisasi Kantin Sekolah</h2>
+                  <p class="r-desc">Konsep sistem pemesanan dan pencatatan kantin sekolah berbasis digital.</p>
                 </a>
               </div>
             </li>
 
-            <li class="editorial-row">
-              <span class="row-meta">03</span>
-              <div class="row-main">
-                <a href="https://emilioixashi.github.io/CodingCamp-16November26-TrianEmilioIzani/" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="Buka live demo Web To-Do List">
-                  <h2 class="row-title">Web To-Do List</h2>
-                  <p class="row-desc">Aplikasi web manajemen tugas harian untuk melatih logika JavaScript dan pengelolaan state.</p>
+            <li class="ed-row">
+              <span class="meta">03</span>
+              <div class="r-main">
+                <a href="https://emilioixashi.github.io/CodingCamp-16November26-TrianEmilioIzani/" target="_blank" rel="noopener noreferrer" class="proj" aria-label="Buka live demo Web To-Do List">
+                  <h2 class="r-judul">Web To-Do List</h2>
+                  <p class="r-desc">Aplikasi web manajemen tugas harian untuk melatih logika JavaScript dan pengelolaan state.</p>
                 </a>
               </div>
             </li>
 
-            <li class="editorial-row">
-              <span class="row-meta">04</span>
-              <div class="row-main">
-                <a href="https://www.figma.com/design/2fjIuae1R0HSNbvRDc0rCQ/Untitled?node-id=0-1&t=BEpm93oefAM9BrUd-0" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="Buka desain UI/UX Figma">
-                  <h2 class="row-title">UI/UX Figma</h2>
-                  <p class="row-desc">Perancangan antarmuka dan alur pengalaman pengguna untuk aplikasi web dan mobile menggunakan Figma.</p>
+            <li class="ed-row">
+              <span class="meta">04</span>
+              <div class="r-main">
+                <a href="https://www.figma.com/design/2fjIuae1R0HSNbvRDc0rCQ/Untitled?node-id=0-1&t=BEpm93oefAM9BrUd-0" target="_blank" rel="noopener noreferrer" class="proj" aria-label="Buka desain UI/UX Figma">
+                  <h2 class="r-judul">UI/UX Figma</h2>
+                  <p class="r-desc">Perancangan antarmuka dan alur pengalaman pengguna untuk aplikasi web dan mobile menggunakan Figma.</p>
                 </a>
               </div>
             </li>
           </ul>
         </section>
 
-        <section id="view-sertifikat" class="page">
-          <p class="page-eyebrow">Pelatihan &amp; Kursus</p>
-          <h1 class="page-title">Sertifikat</h1>
-          <p class="page-lead">Daftar sertifikat kompetensi, pelatihan singkat, dan kelas pengenalan pemrograman yang telah diselesaikan.</p>
+        <section id="v-sertif" class="pg">
+          <p class="eye">Pelatihan &amp; Kursus</p>
+          <h1 class="pg-judul">Sertifikat</h1>
+          <p class="pg-lead">Daftar sertifikat kompetensi, pelatihan singkat, dan kelas pengenalan pemrograman yang telah diselesaikan.</p>
 
-          <ul class="editorial-list">
-            <li class="editorial-row cert-row">
-              <h2 class="row-title">Coding Camp: Intro to Software Engineering</h2>
-              <p class="cert-meta">RevoU &middot; 20 November 2026</p>
-              <p class="cert-number">No: CCSE-161126-01-1-00079</p>
-              <img class="cert-photo" src="assets/Revou.png" alt="Sertifikat Coding Camp: Intro to Software Engineering dari RevoU">
+          <ul class="ed-list">
+            <li class="ed-row sert-row">
+              <h2 class="r-judul">Coding Camp: Intro to Software Engineering</h2>
+              <p class="sert-meta">RevoU &middot; 20 November 2026</p>
+              <p class="sert-no">No: CCSE-161126-01-1-00079</p>
+              <img class="sert-foto" src="assets/Revou.png" alt="Sertifikat Coding Camp: Intro to Software Engineering dari RevoU">
             </li>
 
-            <li class="editorial-row cert-row">
-              <h2 class="row-title">Introduction To Cloud Computing (Micro Skill)</h2>
-              <p class="cert-meta">KOMDIGI &middot; Digital Talent Scholarship 2026 &middot; 13 Oktober 2026</p>
-              <p class="cert-number">No: 2299864850-20600/MS/BLSDM.Komdigi/2026</p>
-              <img class="cert-photo" src="assets/KomdigiCloud.png" alt="Sertifikat Introduction To Cloud Computing dari KOMDIGI">
+            <li class="ed-row sert-row">
+              <h2 class="r-judul">Introduction To Cloud Computing (Micro Skill)</h2>
+              <p class="sert-meta">KOMDIGI &middot; Digital Talent Scholarship 2026 &middot; 13 Oktober 2026</p>
+              <p class="sert-no">No: 2299864850-20600/MS/BLSDM.Komdigi/2026</p>
+              <img class="sert-foto" src="assets/KomdigiCloud.png" alt="Sertifikat Introduction To Cloud Computing dari KOMDIGI">
             </li>
 
-            <li class="editorial-row cert-row">
-              <h2 class="row-title">Pengenalan Hak Atas Kekayaan Intelektual (HAKI) Dalam Perlindungan Karya dan Inovasi Digital (Micro Skill)</h2>
-              <p class="cert-meta">KOMDIGI &middot; Digital Talent Scholarship 2026 &middot; 13 Oktober 2026</p>
-              <p class="cert-number">No: 2299826850-5631/MS/BLSDM.Komdigi/2026</p>
-              <img class="cert-photo" src="assets/KomdigiHaki.png" alt="Sertifikat Pengenalan Hak Atas Kekayaan Intelektual dari KOMDIGI">
+            <li class="ed-row sert-row">
+              <h2 class="r-judul">Pengenalan Hak Atas Kekayaan Intelektual (HAKI) Dalam Perlindungan Karya dan Inovasi Digital (Micro Skill)</h2>
+              <p class="sert-meta">KOMDIGI &middot; Digital Talent Scholarship 2026 &middot; 13 Oktober 2026</p>
+              <p class="sert-no">No: 2299826850-5631/MS/BLSDM.Komdigi/2026</p>
+              <img class="sert-foto" src="assets/KomdigiHaki.png" alt="Sertifikat Pengenalan Hak Atas Kekayaan Intelektual dari KOMDIGI">
             </li>
 
-            <li class="editorial-row cert-row">
-              <h2 class="row-title">Hour of Code — Music Lab: Jam Session</h2>
-              <p class="cert-meta">Code.org &middot; 2026</p>
-              <img class="cert-photo" src="assets/Musiclab.png" alt="Sertifikat Hour of Code Music Lab: Jam Session">
+            <li class="ed-row sert-row">
+              <h2 class="r-judul">Hour of Code — Music Lab: Jam Session</h2>
+              <p class="sert-meta">Code.org &middot; 2026</p>
+              <img class="sert-foto" src="assets/Musiclab.png" alt="Sertifikat Hour of Code Music Lab: Jam Session">
             </li>
 
-            <li class="editorial-row cert-row">
-              <h2 class="row-title">Hour of Code — Minecraft (Basic Concepts of Computer Science, Blue Edition)</h2>
-              <p class="cert-meta">Code.org &amp; Microsoft &middot; 2026</p>
-              <img class="cert-photo" src="assets/Minecraftblue.png" alt="Sertifikat Hour of Code Minecraft Blue Edition">
+            <li class="ed-row sert-row">
+              <h2 class="r-judul">Hour of Code — Minecraft (Basic Concepts of Computer Science, Blue Edition)</h2>
+              <p class="sert-meta">Code.org &amp; Microsoft &middot; 2026</p>
+              <img class="sert-foto" src="assets/Minecraftblue.png" alt="Sertifikat Hour of Code Minecraft Blue Edition">
             </li>
 
-            <li class="editorial-row cert-row">
-              <h2 class="row-title">Hour of Code — Minecraft (Basic Concepts of Computer Science, Red Edition)</h2>
-              <p class="cert-meta">Code.org &amp; Mojang &middot; 2026</p>
-              <img class="cert-photo" src="assets/Minecraftred.png" alt="Sertifikat Hour of Code Minecraft Red Edition">
+            <li class="ed-row sert-row">
+              <h2 class="r-judul">Hour of Code — Minecraft (Basic Concepts of Computer Science, Red Edition)</h2>
+              <p class="sert-meta">Code.org &amp; Mojang &middot; 2026</p>
+              <img class="sert-foto" src="assets/Minecraftred.png" alt="Sertifikat Hour of Code Minecraft Red Edition">
             </li>
           </ul>
         </section>
 
-        <section id="view-kontak" class="page">
-          <p class="page-eyebrow">Hubungi Saya</p>
-          <h1 class="page-title">Kontak</h1>
-          <p class="page-lead">Terbuka untuk berdiskusi mengenai proyek web, desain UI/UX, atau kolaborasi tugas seputar PPLG.</p>
+        <section id="v-kon" class="pg">
+          <p class="eye">Hubungi Saya</p>
+          <h1 class="pg-judul">Kontak</h1>
+          <p class="pg-lead">Terbuka untuk berdiskusi mengenai proyek web, desain UI/UX, atau kolaborasi tugas seputar PPLG.</p>
 
-          <ul class="contact-list">
-            <li class="contact-row">
-              <span class="contact-label">Email</span>
-              <a href="mailto:emilkocak52@gmail.com" class="contact-value">emilkocak52@gmail.com</a>
+          <ul class="kont-list">
+            <li class="kont-row">
+              <span class="kont-lbl">Email</span>
+              <a href="mailto:emilkocak52@gmail.com" class="kont-val">emilkocak52@gmail.com</a>
             </li>
-            <li class="contact-row">
-              <span class="contact-label">GitHub</span>
-              <a href="https://github.com/EmilioIXAshi" target="_blank" rel="noopener noreferrer" class="contact-value">github.com/EmilioIXAshi</a>
+            <li class="kont-row">
+              <span class="kont-lbl">GitHub</span>
+              <a href="https://github.com/EmilioIXAshi" target="_blank" rel="noopener noreferrer" class="kont-val">github.com/EmilioIXAshi</a>
             </li>
-            <li class="contact-row">
-              <span class="contact-label">Instagram</span>
-              <a href="https://instagram.com/emilioixa" target="_blank" rel="noopener noreferrer" class="contact-value">instagram.com/emilioixa</a>
+            <li class="kont-row">
+              <span class="kont-lbl">Instagram</span>
+              <a href="https://instagram.com/emilioixa" target="_blank" rel="noopener noreferrer" class="kont-val">instagram.com/emilioixa</a>
             </li>
           </ul>
         </section>
 
       </main>
 
-      <footer class="site-footer">
+      <footer class="footer">
         <p>&copy; 2026 Trian Emilio Izani</p>
       </footer>
     </div>
